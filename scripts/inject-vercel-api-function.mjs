@@ -95,14 +95,17 @@ writeFileSync(
 );
 
 // Route /api/* to the Express function before filesystem/SSR handling.
-// The capture group is forwarded so Express sees the full /api/... path.
+// dest must be the function path itself (/api): dest "/api/$1" would target
+// a nonexistent function per subpath and Vercel answers NOT_FOUND. The
+// function still receives the original /api/... path, so Express routes
+// mounted under /api/... keep matching.
 const config = JSON.parse(readFileSync(configPath, "utf8"));
 const routes = Array.isArray(config.routes) ? config.routes : [];
 const withoutApi = routes.filter(
   (route) => !(typeof route.src === "string" && route.src.startsWith("/api")),
 );
 const apiRoutes = [
-  { src: "/api/(.*)", dest: "/api/$1" },
+  { src: "/api/(.*)", dest: "/api" },
   { src: "/api", dest: "/api" },
 ];
 const filesystemIndex = withoutApi.findIndex((route) => route.handle === "filesystem");
