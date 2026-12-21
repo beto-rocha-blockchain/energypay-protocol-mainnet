@@ -1,11 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
-  "installCommand": "npm install && cd backend && npm install",
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    }
-  ]
+  "framework": null,
+  "buildCommand": "NITRO_PRESET=vercel npm run build && node scripts/inject-vercel-api-function.mjs",
+  "installCommand": "npm install && cd backend && npm install"
 }
