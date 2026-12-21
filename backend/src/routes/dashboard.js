@@ -24,38 +24,33 @@ const optionalAuth = (req, res, next) => {
 // =====================================================
 router.get("/stats", optionalAuth, async (req, res) => {
   try {
-    // Contracts count (table may not exist yet — handle gracefully)
-    let activeContracts = 0;
-    let totalContracts = 0;
-    try {
-      const { count: ac } = await supabase
-        .from("contracts")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "ACTIVE");
-      activeContracts = ac || 0;
-
-      const { count: tc } = await supabase
-        .from("contracts")
-        .select("*", { count: "exact", head: true });
-      totalContracts = tc || 0;
-    } catch {
-      /* contracts table may not exist */
-    }
-
-    // Settlements (table may not exist yet)
-    let settlements = [];
-    let totalSettlements = 0;
-    try {
-      const { data, count } = await supabase
-        .from("settlements")
-        .select("*", { count: "exact" })
-        .order("created_at", { ascending: false })
-        .limit(100);
-      settlements = data || [];
-      totalSettlements = count || 0;
-    } catch {
-      /* settlements table may not exist */
-    }
+    // Independent counts/lists in parallel: sequential queries stack
+    // their latencies (and, when Supabase is unreachable, their
+    // timeouts) into a single very slow response. Tables may not
+    // exist yet — each query degrades to zeros/empty on error.
+    const settle = (promise) => promise.then((r) => r, () => ({}));
+    const [activeRes, totalRes, settlementsRes, usersRes] = await Promise.all([
+      settle(
+        supabase
+          .from("contracts")
+          .select("*", { count: "exact", head: true })
+          .eq("status", "ACTIVE"),
+      ),
+      settle(supabase.from("contracts").select("*", { count: "exact", head: true })),
+      settle(
+        supabase
+          .from("settlements")
+          .select("*", { count: "exact" })
+          .order("created_at", { ascending: false })
+          .limit(100),
+      ),
+      settle(supabase.from("users").select("*", { count: "exact", head: true })),
+    ]);
+    const activeContracts = activeRes.count || 0;
+    const totalContracts = totalRes.count || 0;
+    const settlements = settlementsRes.data || [];
+    const totalSettlements = settlementsRes.count || 0;
+    const totalUsers = usersRes.count || 0;
 
     const settledSettlements = (settlements || []).filter(
       (s) => s.status === "SETTLED" || s.status === "CONFIRMED",
@@ -91,11 +86,6 @@ router.get("/stats", optionalAuth, async (req, res) => {
       finalitySamples > 0
         ? Math.round((finalityUnder6s / finalitySamples) * 1000) / 10
         : null;
-
-    // Users count
-    const { count: totalUsers } = await supabase
-      .from("users")
-      .select("*", { count: "exact", head: true });
 
     res.json({
       success: true,

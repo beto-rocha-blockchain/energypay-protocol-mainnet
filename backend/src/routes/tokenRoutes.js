@@ -14,6 +14,7 @@ import {
   sendEPWR,
 } from "../services/tokenService.js";
 
+import { requirePlatformRole } from "../middleware/auth.js";
 import { decryptSecret } from "../lib/crypto.js";
 import { supabase } from "../lib/supabase.js";
 import {
@@ -88,8 +89,10 @@ router.get("/addresses", (req, res) => {
   }
 });
 
-// Creates EPWR trustline for the distribution account.
-router.post("/trustline", async (req, res) => {
+// Creates EPWR trustline for the distribution account. Platform-owner
+// only, same guard as POST /api/wallet/trustline: it signs an on-chain
+// operation with a platform account.
+router.post("/trustline", requirePlatformRole("PLATFORM_OWNER"), async (req, res) => {
   const result = await createTrustline();
   res.status(result.success ? 200 : 400).json(result);
 });

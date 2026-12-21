@@ -27,6 +27,7 @@ import cryptoBillingRoutes from "./routes/cryptoBilling.js";
 import cardRoutes from "./routes/cards.js";
 import billingDocumentRoutes from "./routes/billingDocuments.js";
 
+import { requireAuth } from "./middleware/auth.js";
 import { executeSettlement } from "./services/stellarSettlementService.js";
 import { NETWORK_NAME, IS_MAINNET } from "./lib/stellar-network.js";
 import { supabase } from "./lib/supabase.js";
@@ -185,9 +186,17 @@ app.get("/api/settlements/telemetry", async (req, res) => {
 // Execute Settlement
 // ========================================
 
-app.post("/api/settlement/execute", async (req, res) => {
+// Authenticated like /api/settlement/execute-managed: this signs and
+// broadcasts a real mainnet payment, so it must never be reachable
+// without a session. The payload/operator are forwarded so the
+// settlement runs from the caller's own account when available.
+app.post("/api/settlement/execute", requireAuth, async (req, res) => {
   try {
-    const result = await executeSettlement();
+    const payload = {
+      ...req.body,
+      sender_user_id: req.operator?.sub ?? req.operator?.id,
+    };
+    const result = await executeSettlement(payload, { operator: req.operator });
 
     res.json({
       txHash: result.txHash,

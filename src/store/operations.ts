@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { getSession } from "@/lib/session";
 import { persist, createJSONStorage } from "zustand/middleware";
 import {
   mockContracts,
@@ -294,10 +295,14 @@ export const useOps = create<OpsState>()(
         completed.forEach(async (q) => {
           const c = s.contracts.find((cc) => cc.id === q.contractId);
           if (!c) return;
+          const session = getSession();
           const response = await fetch(`${API_BASE}/settlement/execute`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              ...(session?.token
+                ? { Authorization: `Bearer ${session.token}` }
+                : {}),
             },
             body: JSON.stringify({
               contractId: q.contractId,
