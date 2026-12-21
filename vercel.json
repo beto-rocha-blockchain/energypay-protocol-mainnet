@@ -1,6 +1,7 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
+  "framework": null,
+  "buildCommand": "NITRO_PRESET=vercel npm run build",
   "installCommand": "npm install && cd backend && npm install",
   "rewrites": [
     {
