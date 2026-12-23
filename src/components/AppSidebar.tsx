@@ -90,7 +90,7 @@ const MARKET_OPS: Item[] = [
 
 const RISK_DATA: Item[] = [
   {
-    title: "Clearing House",
+    title: "Risk & Evidence",
     url: "/clearing",
     icon: GitBranch,
     code: "RSK-01",
@@ -111,14 +111,14 @@ const RISK_DATA: Item[] = [
 
 const SETTLEMENT: Item[] = [
   {
-    title: "Treasury & Rails",
+    title: "Records & Evidence",
     url: "/treasury",
     icon: Banknote,
     code: "STL-01",
     roles: ["GENERATOR", "SELLER", "INVESTOR", "UTILITY"],
   },
   {
-    title: "Direct Settlement",
+    title: "Obligation Records",
     url: "/p2p",
     icon: Send,
     code: "STL-03",
@@ -132,7 +132,7 @@ const SETTLEMENT: Item[] = [
     roles: ["GENERATOR", "SELLER", "INVESTOR", "USER", "UTILITY"],
   },
   {
-    title: "Custody Wallet",
+    title: "Operator Wallet (prototype)",
     url: "/wallet",
     icon: Wallet,
     code: "STL-05",
@@ -181,7 +181,7 @@ const UTILITY_OPS: Item[] = [
     roles: ["UTILITY"],
   },
   {
-    title: "TUSD Settlement",
+    title: "TUSD Records",
     url: "/utility/tusd",
     icon: Banknote,
     code: "UTL-03",
@@ -341,7 +341,7 @@ function SubscriptionPanel() {
         {sub.plan === "FREE" && sub.settlementsLimit && (
           <div className="mt-2 space-y-1">
             <div className="flex justify-between">
-              <span className="font-mono text-[9px] text-muted-foreground">{t("Settlements")}</span>
+              <span className="font-mono text-[9px] text-muted-foreground">{t("Records")}</span>
               <span className="font-mono text-[9px] text-muted-foreground">
                 {sub.settlementsUsed ?? 0}/{sub.settlementsLimit}
               </span>
@@ -402,8 +402,8 @@ export function AppSidebar() {
   const navGroups = [
     { label: "Market Infrastructure",     items: terminals },
     { label: "Executive Layer",           items: marketOps },
-    { label: "Risk & Clearing",           items: riskData },
-    { label: "Settlement Infrastructure", items: settlement },
+    { label: "Risk & Audit",           items: riskData },
+    { label: "Records & Evidence", items: settlement },
     { label: "Utility Operations",        items: utilityOps },
   ];
   const groupForPath = (p: string) =>
@@ -441,7 +441,7 @@ export function AppSidebar() {
       {/* Brand tagline — moved below the header divider; pushes the nav down. */}
       <div className="border-b border-sidebar-border px-3 py-2 group-data-[collapsible=icon]:hidden">
         <span className="block text-center font-mono text-[9px] uppercase leading-tight tracking-[0.12em] text-muted-foreground">
-          {t("Programmable Pre-Clearing &")} <span className="whitespace-nowrap">{t("Settlement Infrastructure")}</span>
+          {t("Record, audit &")} <span className="whitespace-nowrap">{t("risk management")}</span>
         </span>
       </div>
 
