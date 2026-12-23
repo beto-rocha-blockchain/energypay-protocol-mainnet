@@ -38,7 +38,7 @@ export const Route = createFileRoute("/notifications")({
       { title: "Notifications — EnergyPay" },
       {
         name: "description",
-        content: "All system notifications, contract approvals, and settlement events.",
+        content: "EnergyPay record, audit and risk management for energy contracts. Hackathon prototype on Stellar Mainnet.",
       },
     ],
   }),

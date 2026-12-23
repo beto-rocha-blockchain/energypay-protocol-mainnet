@@ -29,7 +29,7 @@ export const Route = createFileRoute("/settlement")({
   },
   head: () => ({
     meta: [
-      { title: "Settlement Engine — EnergyPay" },
+      { title: "Evidence Anchoring (prototype) — EnergyPay" },
       {
         name: "description",
         content:

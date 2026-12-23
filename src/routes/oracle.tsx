@@ -38,7 +38,7 @@ export const Route = createFileRoute("/oracle")({
       {
         name: "description",
         content:
-          "Real-time PLD/CMO prices from ONS, Horizon oracle feed, settlement telemetry.",
+          "EnergyPay record, audit and risk management for energy contracts. Hackathon prototype on Stellar Mainnet.",
       },
     ],
   }),

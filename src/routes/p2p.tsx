@@ -55,7 +55,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/p2p")({
   head: () => ({
     meta: [
-      { title: "Direct Settlement — EnergyPay" },
+      { title: "Obligation Records (prototype) — EnergyPay" },
       {
         name: "description",
         content:
