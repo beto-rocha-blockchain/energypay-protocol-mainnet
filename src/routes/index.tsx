@@ -37,11 +37,11 @@ import { relativeTime } from "@/lib/relative-time";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Operations — EnergyPay" },
+      { title: "Records & Evidence — EnergyPay" },
       {
         name: "description",
         content:
-          "Real-time settlement operations, treasury balances, telemetry and transaction feed.",
+          "Contract records, anchored evidence, telemetry and audit feed from the hackathon prototype.",
       },
     ],
   }),
@@ -89,7 +89,7 @@ function OperationsPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            {t("Settlement Operations")}
+            {t("Records & Evidence")}
           </p>
           <h1 className="font-display text-2xl font-semibold tracking-tight">
             {t("Operations Dashboard")}
@@ -137,7 +137,7 @@ function OperationsPage() {
       {/* KPI Strip */}
       <div className={`grid grid-cols-2 gap-3 md:grid-cols-3 ${isAdmin ? "lg:grid-cols-6" : "lg:grid-cols-5"}`}>
         <KpiCard
-          label={t("Settlements")}
+          label={t("Anchored Records")}
           value={String(stats?.total_settlements ?? 0)}
           sub={`${stats?.settled_count ?? 0} ${t("confirmed")}`}
           loading={loading && !stats}
@@ -150,9 +150,9 @@ function OperationsPage() {
           tone={stats?.failed_count ? "warn" : "ok"}
         />
         <KpiCard
-          label={t("Cleared Volume")}
+          label={t("Recorded Volume")}
           value={fmtBRL(stats?.total_value_brl ?? 0)}
-          sub={t("total BRL settled")}
+          sub={t("total BRL recorded")}
           loading={loading && !stats}
         />
         {isAdmin && (
@@ -186,7 +186,7 @@ function OperationsPage() {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Card className="border-border bg-card p-4 lg:col-span-2">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            {t("Platform Treasury · Live Balances")}
+            {t("Prototype Operator Accounts · Live Balances")}
           </p>
           <div className="mt-3 grid grid-cols-3 gap-3">
             <BalanceMini label={t("Operator")} value={horizon?.operator_balance?.xlm} symbol="XLM" />
@@ -211,7 +211,7 @@ function OperationsPage() {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              {t("Settlement Feed · Live")}
+              {t("Evidence Feed · Live")}
             </p>
             <p className="font-display text-lg font-semibold">{t("Recent Transactions")}</p>
           </div>
@@ -223,7 +223,7 @@ function OperationsPage() {
             </Button>
             <Button asChild variant="ghost" size="sm" className="text-xs">
               <Link to="/p2p">
-                {t("Direct Settlement")} <ExternalLink className="ml-1 h-3 w-3" />
+                {t("Obligation Records (prototype)")} <ExternalLink className="ml-1 h-3 w-3" />
               </Link>
             </Button>
           </div>
@@ -238,7 +238,7 @@ function OperationsPage() {
         ) : settlements.length === 0 ? (
           <div className="py-10 text-center">
             <Activity className="mx-auto mb-3 h-8 w-8 text-muted-foreground/40" />
-            <p className="font-mono text-sm text-muted-foreground">{t("No settlements recorded yet.")}</p>
+            <p className="font-mono text-sm text-muted-foreground">{t("No anchored records yet.")}</p>
           </div>
         ) : (
           <Table>
@@ -408,15 +408,15 @@ const ROLE_CONTEXT = {
     accent: "border-red-400/30 bg-red-400/5",
     iconAccent: "text-red-400 bg-red-400/10 border-red-400/30",
     label: "Generator Operations",
-    description: "You produce energy and sell it on the settlement network. Register your real-world energy contracts on the platform so the counterparty can review and approve them. All settlements arrive as EPWR to your custody wallet.",
+    description: "You produce energy. Register your real-world energy contracts so the counterparty can review and approve them, with anchored audit evidence. Financial settlement stays with the participants and their banks.",
     actions: [
       { label: "Register Energy Contract", to: "/contracts/new", primary: true },
-      { label: "Settlement History", to: "/settlement", primary: true },
+      { label: "Evidence History", to: "/settlement", primary: true },
     ],
     tips: [
       "You only sell — never buy. Sellers and consumers come to you.",
       "Set your price per MWh when creating a contract.",
-      "EPWR received represents your settled energy production.",
+      "EPWR in the prototype represents recorded energy volume, not an investment.",
     ],
   },
   SELLER: {
@@ -440,17 +440,17 @@ const ROLE_CONTEXT = {
     Icon: LineChart,
     accent: "border-yellow-400/30 bg-yellow-400/5",
     iconAccent: "text-yellow-400 bg-yellow-400/10 border-yellow-400/30",
-    label: "Investment Portfolio",
-    description: "You hold EPWR as a store of value, appreciating as the energy market grows. Track your portfolio value against the PLD reference price and monitor settlement volume for market signals.",
+    label: "Exposure Monitoring",
+    description: "Track registered obligations, counterparty exposure and PLD reference prices. EPWR is a prototype volume unit for recorded contracts, not a store of value or investment.",
     actions: [
       { label: "Oracle & Market Data", to: "/oracle", primary: true },
-      { label: "Custody Wallet", to: "/wallet", primary: false },
-      { label: "Settlement Analytics", to: "/settlement", primary: false },
+      { label: "Operator Wallet (prototype)", to: "/wallet", primary: false },
+      { label: "Evidence Analytics", to: "/settlement", primary: false },
     ],
     tips: [
-      "EPWR value tracks the Brazilian energy settlement market.",
-      "Higher settlement volume = stronger demand for EPWR.",
-      "Treasury & Rails shows the total EPWR supply and distribution.",
+      "EPWR represents recorded contract volume in the prototype.",
+      "More anchored records mean more auditable contract evidence.",
+      "Operator Accounts (prototype) shows prototype EPWR supply and distribution.",
     ],
   },
   USER: {
@@ -458,7 +458,7 @@ const ROLE_CONTEXT = {
     accent: "border-green-400/30 bg-green-400/5",
     iconAccent: "text-green-400 bg-green-400/10 border-green-400/30",
     label: "Energy Consumption",
-    description: "You are a free-market consumer (Mercado Livre) and can purchase energy directly from generators and sellers. Browse the Operational Grid to find available supply, create a buy contract, and settle in EPWR.",
+    description: "You are a free-market consumer (Mercado Livre) and can purchase energy directly from generators and sellers. Browse the Operational Grid to find available supply and register a buy contract with auditable evidence.",
     actions: [
       { label: "Find Energy Sellers", to: "/grid", primary: true },
       { label: "My Contracts", to: "/contracts", primary: false },
@@ -477,7 +477,7 @@ const ROLE_CONTEXT = {
     actions: [
       { label: "Consumer Registry", to: "/utility/uc", primary: true },
       { label: "Grid Connections", to: "/utility/connections", primary: false },
-      { label: "TUSD Settlement", to: "/utility/tusd", primary: false },
+      { label: "TUSD Records", to: "/utility/tusd", primary: false },
     ],
     tips: [],
   },
@@ -486,15 +486,15 @@ const ROLE_CONTEXT = {
     accent: "border-violet-400/30 bg-violet-400/5",
     iconAccent: "text-violet-400 bg-violet-400/10 border-violet-400/30",
     label: "Regulatory Oversight",
-    description: "You have certified read-only access to the EnergyPay settlement network. Monitor the full audit trail, verify settlement receipts, and export compliance reports without the ability to execute transactions or modify any operational data.",
+    description: "You have certified read-only access to EnergyPay contract records. Monitor the full audit trail, verify evidence receipts, and export compliance reports without the ability to execute transactions or modify operational data.",
     actions: [
       { label: "Audit & Compliance", to: "/audit", primary: true },
       { label: "Contract Registry", to: "/contracts", primary: false },
-      { label: "Settlement Console", to: "/settlement", primary: false },
+      { label: "Evidence Console", to: "/settlement", primary: false },
     ],
     tips: [
       "Your access is strictly read-only — no execution, no wallet operations.",
-      "All settlement receipts are immutably recorded on the Stellar ledger.",
+      "All evidence receipts are anchored on the Stellar ledger.",
       "Use Audit & Compliance to export reports for institutional review.",
     ],
   },

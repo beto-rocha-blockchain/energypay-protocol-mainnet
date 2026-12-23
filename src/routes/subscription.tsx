@@ -53,7 +53,7 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/subscription")({
   head: () => ({
     meta: [
-      { title: "Subscription — EnergyPay Settlement" },
+      { title: "Subscription — EnergyPay" },
       {
         name: "description",
         content:

@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
-      { title: "Wallet — EnergyPay Settlement" },
+      { title: "Operator Wallet (prototype) — EnergyPay" },
       {
         name: "description",
         content:

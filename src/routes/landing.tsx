@@ -376,9 +376,7 @@ function LandingPage() {
                       {t("One record from obligation to audit evidence.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      EnergyPay registers bilateral energy obligations, tracks approvals and state changes, and
-                      anchors evidence on {STELLAR_NETWORK_LABEL} — giving every counterparty the same verifiable
-                      record. Money never moves through the platform: participants settle through their own banks.
+                      {t("EnergyPay registers bilateral energy obligations, tracks approvals and state changes, and anchors evidence on")} {STELLAR_NETWORK_LABEL} {t("— giving every counterparty the same verifiable record. Money never moves through the platform: financial settlement stays with the participants and their banks.")}
                     </p>
                   </div>
 
@@ -458,12 +456,7 @@ function LandingPage() {
                       {t("Anchored to the public Stellar network.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      Evidence from the prototype is anchored on {STELLAR_NETWORK_LABEL} (PUBLIC) through Horizon. The
-                      hackathon build represents recorded volume in <span className="font-mono text-foreground">EPWR</span>,
-                      a prototype unit secured by trustlines, while{" "}
-                      <span className="font-mono text-foreground">XLM</span> covers network reserve and
-                      operational gas. Each anchored record closes with a public receipt. Financial settlement itself
-                      happens through the participants' own banks.
+                      {t("Evidence from the prototype is anchored on")} {STELLAR_NETWORK_LABEL} {t("(PUBLIC) through Horizon. The hackathon build represents recorded volume in")} <span className="font-mono text-foreground">EPWR</span>{t(", a prototype unit secured by trustlines, while")} <span className="font-mono text-foreground">XLM</span> {t("covers network reserve and operational gas. Each anchored record closes with a public receipt. Financial settlement itself happens through the participants' own banks.")}
                     </p>
 
                     <div className="mt-6 grid grid-cols-2 gap-3">
@@ -502,10 +495,10 @@ function LandingPage() {
 
                   <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     <FeatureCard icon={Factory} title={t("Generators")}>
-                      {t("Distribute generated energy assets and settle production obligations.")}
+                      {t("Register generated-energy contracts and evidence production obligations.")}
                     </FeatureCard>
                     <FeatureCard icon={ShoppingCart} title={t("Sellers / Traders")}>
-                      {t("Register sell-side contracts and clear positions with auditable finality.")}
+                      {t("Register sell-side contracts and reconcile positions with auditable evidence.")}
                     </FeatureCard>
                     <FeatureCard icon={Building2} title={t("Utilities")}>
                       {t("Reconcile distribution obligations, connections and consumption units.")}
@@ -514,7 +507,7 @@ function LandingPage() {
                       {t("Track registered obligations and counterparty exposure.")}
                     </FeatureCard>
                     <FeatureCard icon={Plug} title={t("Consumers")}>
-                      {t("Settle consumption obligations against transparent on-chain receipts.")}
+                      {t("Record consumption obligations against transparent on-chain evidence receipts.")}
                     </FeatureCard>
                   </div>
                 </div>
@@ -533,10 +526,7 @@ function LandingPage() {
                       {t("Every anchored record is independently verifiable.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      EnergyPay does not ask anyone to trust its books. Each anchored record produces a Stellar{" "}
-                      <span className="font-mono text-foreground">transaction hash</span> and{" "}
-                      <span className="font-mono text-foreground">ledger</span> number that any counterparty,
-                      auditor or regulator can verify on the public explorer — no EnergyPay account required.
+                      {t("EnergyPay does not ask anyone to trust its books. Each anchored record produces a Stellar")} <span className="font-mono text-foreground">{t("transaction hash")}</span> {t("and")} <span className="font-mono text-foreground">ledger</span> {t("number that any counterparty, auditor or regulator can verify on the public explorer — no EnergyPay account required.")}
                     </p>
 
                     <ul className="mt-6 space-y-2.5">
@@ -564,7 +554,7 @@ function LandingPage() {
                         variant="outline"
                         className="border-success/40 bg-success/10 font-mono text-[8px] uppercase tracking-widest text-success"
                       >
-                        {t("Settled")}
+                        {t("Anchored")}
                       </Badge>
                     </div>
                     <div className="space-y-3 p-5 font-mono">
@@ -611,7 +601,7 @@ function LandingPage() {
                 <div className="relative mx-auto max-w-3xl px-5 text-center">
                   <BrandBadge size="lg" style={{ width: 72, height: 72, margin: "0 auto" }} />
                   <h2 className="mt-6 font-display text-3xl font-bold leading-tight md:text-4xl">
-                    {t("Settle energy markets on a rail you can audit.")}
+                    {t("Record energy contracts with evidence you can audit.")}
                   </h2>
                   <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
                     {t("Launch the live EnergyPay platform running on")} {STELLAR_NETWORK_LABEL}{" "}

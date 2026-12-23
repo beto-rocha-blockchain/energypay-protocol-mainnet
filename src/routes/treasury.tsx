@@ -16,7 +16,7 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/treasury")({
   head: () => ({
     meta: [
-      { title: "Treasury & Settlement Rails — EnergyPay" },
+      { title: "Operator Accounts (prototype) — EnergyPay" },
       {
         name: "description",
         content:

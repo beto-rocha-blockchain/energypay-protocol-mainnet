@@ -80,7 +80,7 @@ export const Route = createFileRoute("/contracts/")({
       { title: "Contract Registry — EnergyPay" },
       {
         name: "description",
-        content: "Bilateral PPAs registered for programmable settlement and reconciliation.",
+        content: "EnergyPay record, audit and risk management for energy contracts. Hackathon prototype on Stellar Mainnet.",
       },
     ],
   }),

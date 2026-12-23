@@ -219,11 +219,11 @@ useEffect(() => {
   };
 
   const FIELDS: FieldDef[] = [
-    { key: "welcome",        title: t("Welcome to EnergyPay"),                 description: t("In a few quick steps we'll provision your settlement identity on Stellar Mainnet. Below is everything you need to know before you start — the next slides each ask for one piece of information."), valid: true, optional: true, shouldShow: true },
+    { key: "welcome",        title: t("Welcome to EnergyPay"),                 description: t("In a few quick steps we'll provision your operator identity on Stellar Mainnet. Below is everything you need to know before you start — the next slides each ask for one piece of information."), valid: true, optional: true, shouldShow: true },
     { key: "fullName",       title: t("What's your full name?"),               description: t("Your name is the human-readable identity for your operator account. Use the same name that appears on official documents — it's how the network will recognise you."), valid: Boolean(fullName.trim()), shouldShow: true },
     { key: "email",          title: t("Your operator email"),                  description: t("This is how you sign in to the platform and where we send the verification link at the end of sign-up. Use an email you check regularly."),                          valid: Boolean(email.trim()),    shouldShow: true },
     { key: "phone",          title: t("Your phone number"),                    description: t("Required for two-factor authentication. Include the country code — for example +55 11 99999-9999. We'll never share this number."),                                  valid: phoneValid,                shouldShow: true },
-    { key: "password",       title: t("Create a password"),                    description: t("Use at least 6 characters. This password protects your settlement identity — pick something only you know."),                                                          valid: password.length >= 6,      shouldShow: true },
+    { key: "password",       title: t("Create a password"),                    description: t("Use at least 6 characters. This password protects your operator account — pick something only you know."),                                                          valid: password.length >= 6,      shouldShow: true },
     { key: "organization",   title: t("Your organization"),                    description: t("Tell us the name of the company, generator, distributor or institution you represent. If you're an individual operator, use your own name."),                          valid: Boolean(organization.trim()), shouldShow: true },
     { key: "country",        title: t("Where are you based?"),                 description: t("Choose your country. The next slides — state and city — will load the available options for the country you pick here."),                                            valid: Boolean(country.trim()),    shouldShow: true },
     { key: "state",          title: t("Your state / province"),                description: t("Select the state or province inside the country you chose. This helps with regional liquidity attribution and regulatory reporting."),                                valid: !stateRequired || Boolean(state.trim()), shouldShow: stateRequired },
@@ -232,7 +232,7 @@ useEffect(() => {
     { key: "documentNumber", title: t("Tax / identity document (optional)"),   description: t("Add your CPF, CNPJ or local tax/registration ID. This step is optional — you can complete it later from your profile."), optional: true, valid: docValid,                shouldShow: true },
     { key: "roles",          title: t("Pick your market roles"),               description: t("Select every role you want to act as on the platform — Generator, Trader, Investor, Consumer or Utility. Roles define what you can do; you can pick more than one."), valid: roles.length > 0,           shouldShow: true },
     { key: "energyTypes",    title: t("Your generation sources"),              description: t("Since you're operating as a Generator, tell us every type of energy you produce. Pick all that apply — solar, wind, hydro, biomass, and so on."),                    valid: energyTypes.length > 0,     shouldShow: roles.includes("GENERATOR") },
-    { key: "wallet",         title: t("Activate your settlement wallet"),      description: t("Your wallet is the Stellar account that holds EPWR (1 token = 1 MWh) and settles your contracts. Choose Managed if you want EnergyPay to safeguard the keys for you (recommended for first-time users), or Link to use your own existing Stellar wallet."), valid: linkValid, shouldShow: true },
+    { key: "wallet",         title: t("Activate your operator account (prototype)"),      description: t("Your operator account is the Stellar account used by the hackathon prototype to anchor contract evidence (EPWR is a prototype volume unit, 1 EPWR = 1 MWh). Choose Managed to use prototype key custody, or Link to use your own existing Stellar wallet. The product does not custody client funds."), valid: linkValid, shouldShow: true },
     { key: "review",         title: t("Ready to provision your identity"),     description: t("Review everything below and confirm — we'll mint your identity, bind your ed25519 keypair and register your roles on Stellar. Email confirmation follows."),         valid: Boolean(formValid),         shouldShow: true },
   ];
 
@@ -321,7 +321,7 @@ useEffect(() => {
         } catch {
           /* private-mode storage may throw — harmless, login still works */
         }
-        toast.success(t("Your settlement identity is already provisioned — please sign in."));
+        toast.success(t("Your operator identity is already provisioned — please sign in."));
         setProvisionError(null);
         setStep("form");
         navigate({ to: "/login" });
@@ -334,7 +334,7 @@ useEffect(() => {
       const reason =
         apiErr?.status === 0
           ? t("Your connection dropped during provisioning. Your data is safe — try again once you're back online.")
-          : safeErrorMessage(err, t("Settlement Network unreachable."));
+          : safeErrorMessage(err, t("EnergyPay network unreachable."));
       setProvisionError(reason);
       // Do NOT clear session, do NOT redirect to /login — keep operator on
       // the form with an inline institutional error banner.
@@ -349,7 +349,7 @@ useEffect(() => {
         <Card className="overflow-hidden border-border bg-card/70">
           <div className="flex items-center justify-between border-b border-border bg-background/40 px-4 py-2.5">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" /> {t("Settlement Network · Provisioning Terminal")}
+              <span className="h-1.5 w-1.5 rounded-full bg-success" /> {t("EnergyPay · Provisioning Terminal")}
             </div>
             <div className="font-mono text-[10px] text-muted-foreground">
               {t("SECURE · TLS · ed25519")}
@@ -392,7 +392,7 @@ useEffect(() => {
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-destructive">
                     <span className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-destructive" />
-                      {t("Provisioning Failed · Settlement Rail")}
+                      {t("Provisioning Failed · EnergyPay")}
                     </span>
                     <button
                       type="button"
@@ -451,7 +451,7 @@ useEffect(() => {
                             [
                               { n: "01", label: "Fill this form",         sub: "Credentials, roles & wallet" },
                               { n: "02", label: "Verify your email",      sub: "Confirmation link sent to your inbox" },
-                              { n: "03", label: "Access the environment", sub: "Settlement identity is live" },
+                              { n: "03", label: "Access the environment", sub: "Operator identity is live" },
                             ] as const
                           ).map(({ n, label, sub }) => (
                             <div key={n} className="flex items-start gap-2">
@@ -903,10 +903,10 @@ useEffect(() => {
                         />
                         <span>
                           <span className="block text-sm font-medium">
-                            {t("Fund settlement account on")} {STELLAR_NETWORK_LABEL}
+                            {t("Fund operator account on")} {STELLAR_NETWORK_LABEL}
                           </span>
                           <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {t("Provisions a Stellar Mainnet account for institutional settlement operations.")}
+                            {t("Provisions a Stellar Mainnet operator account for contract records and audit evidence.")}
                           </span>
                         </span>
                       </label>
@@ -1012,7 +1012,7 @@ useEffect(() => {
                         </div>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        {t("Confirming will mint your settlement identity, bind your ed25519 keypair and register your roles on Stellar Mainnet. After that we send a verification email.")}
+                        {t("Confirming will create your operator identity, bind your ed25519 keypair and register your roles on Stellar Mainnet. After that we send a verification email.")}
                       </p>
                     </div>
                   )}
@@ -1037,7 +1037,7 @@ useEffect(() => {
                   disabled={safeStep === visibleFields.length - 1 ? !formValid : (!currentField?.valid && !currentField?.optional)}
                   className="h-10 flex-1 font-mono text-xs uppercase tracking-widest"
                 >
-                  {safeStep === visibleFields.length - 1 ? t("Provision Settlement Identity") : t("Continue")}
+                  {safeStep === visibleFields.length - 1 ? t("Provision Operator Identity") : t("Continue")}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </div>
@@ -1055,10 +1055,10 @@ useEffect(() => {
             <div className="flex flex-col items-center gap-4 p-8 text-center">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
               <div className="font-mono text-[11px] uppercase tracking-widest text-foreground">
-                {t("Provisioning Settlement Identity")}
+                {t("Provisioning Operator Identity")}
               </div>
               <p className="max-w-sm text-xs text-muted-foreground">
-                {t("Registering your operator identity and binding your settlement wallet. This can take a few moments.")}
+                {t("Registering your operator identity and binding your operator account. This can take a few moments.")}
               </p>
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
                 <span>{t("Network:")} {STELLAR_NETWORK_LABEL}</span>
@@ -1087,7 +1087,7 @@ useEffect(() => {
                 </div>
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-widest text-success">
-                    {t("Settlement Identity Active")}
+                    {t("Operator Identity Active")}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
                     {operator.operatorId} · {operator.organization}
@@ -1104,7 +1104,7 @@ useEffect(() => {
                 <Separator className="my-2 bg-border/60" />
                 <div className="rounded-md border border-border bg-background/40 px-2 py-1.5">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {t("Signer custody")}
+                    {t("Signer custody (prototype)")}
                   </div>
                   <div className="mt-0.5 font-mono text-[11px] text-foreground">
                     {operator.wallet.walletMode === "USER_CONTROLLED" ? t("User-controlled wallet") : t("EnergyPay managed wallet")} · ed25519 ·{" "}
@@ -1120,7 +1120,7 @@ useEffect(() => {
 
               <div className="rounded-md border border-border bg-background/60 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {t("Network Settlement Receipt")}
+                  {t("Network Evidence Receipt")}
                 </div>
                 <div className="mt-2 grid gap-2">
                   <KeyRow
@@ -1139,7 +1139,7 @@ useEffect(() => {
                       tone={operator.provisioningLedger != null ? "success" : undefined}
                     />
                     <Mini
-                      label={t("Settlement Status")}
+                      label={t("Record Status")}
                       value={(
                         operator.settlementStatus ||
                         operator.wallet.status ||
@@ -1196,7 +1196,7 @@ useEffect(() => {
                 onClick={() => navigate({ to: homeRouteFor(operator) })}
                 className="h-10 w-full font-mono text-xs uppercase tracking-widest"
               >
-                {t("Enter Settlement Control Room")}
+                {t("Enter Records & Evidence")}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </div>

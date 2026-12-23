@@ -38,7 +38,7 @@ import { relativeTime } from "@/lib/relative-time";
 export const Route = createFileRoute("/clearing")({
   head: () => ({
     meta: [
-      { title: "Netting & Clearing · Risk & Collateral — EnergyPay" },
+      { title: "Risk & Evidence (prototype) — EnergyPay" },
       {
         name: "description",
         content:

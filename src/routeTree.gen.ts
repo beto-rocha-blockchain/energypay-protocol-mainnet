@@ -9,121 +9,41 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as X402RouteImport } from './routes/x402'
-import { Route as WalletRouteImport } from './routes/wallet'
-import { Route as TreasuryRouteImport } from './routes/treasury'
-import { Route as TopologyRouteImport } from './routes/topology'
-import { Route as SubscriptionRouteImport } from './routes/subscription'
-import { Route as SettlementRouteImport } from './routes/settlement'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as P2pRouteImport } from './routes/p2p'
-import { Route as OracleRouteImport } from './routes/oracle'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LandingRouteImport } from './routes/landing'
-import { Route as GridRouteImport } from './routes/grid'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as ClearingRouteImport } from './routes/clearing'
-import { Route as AuditRouteImport } from './routes/audit'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ContractsIndexRouteImport } from './routes/contracts.index'
-import { Route as UtilityUcRouteImport } from './routes/utility.uc'
-import { Route as UtilityTusdRouteImport } from './routes/utility.tusd'
-import { Route as UtilityConnectionsRouteImport } from './routes/utility.connections'
-import { Route as UtilityCertificatesRouteImport } from './routes/utility.certificates'
-import { Route as UtilityAreaRouteImport } from './routes/utility.area'
-import { Route as ContractsNewRouteImport } from './routes/contracts.new'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuditRouteImport } from './routes/audit'
+import { Route as ClearingRouteImport } from './routes/clearing'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as GridRouteImport } from './routes/grid'
+import { Route as LandingRouteImport } from './routes/landing'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OracleRouteImport } from './routes/oracle'
+import { Route as P2pRouteImport } from './routes/p2p'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SettlementRouteImport } from './routes/settlement'
+import { Route as SubscriptionRouteImport } from './routes/subscription'
+import { Route as TopologyRouteImport } from './routes/topology'
+import { Route as TreasuryRouteImport } from './routes/treasury'
+import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as X402RouteImport } from './routes/x402'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiSettlementsTelemetryRouteImport } from './routes/api.settlements.telemetry'
+import { Route as ContractsIndexRouteImport } from './routes/contracts.index'
+import { Route as ContractsNewRouteImport } from './routes/contracts.new'
+import { Route as UtilityAreaRouteImport } from './routes/utility.area'
+import { Route as UtilityCertificatesRouteImport } from './routes/utility.certificates'
+import { Route as UtilityConnectionsRouteImport } from './routes/utility.connections'
+import { Route as UtilityTusdRouteImport } from './routes/utility.tusd'
+import { Route as UtilityUcRouteImport } from './routes/utility.uc'
 import { Route as ApiP2pValidateRouteImport } from './routes/api.p2p.validate'
-import { Route as ApiWalletPublicKeyBalancesRouteImport } from './routes/api.wallet.$publicKey.balances'
+import { Route as ApiSettlementsTelemetryRouteImport } from './routes/api.settlements.telemetry'
 import { Route as ApiWalletPublicKeyActivityRouteImport } from './routes/api.wallet.$publicKey.activity'
+import { Route as ApiWalletPublicKeyBalancesRouteImport } from './routes/api.wallet.$publicKey.balances'
 
-const X402Route = X402RouteImport.update({
-  id: '/x402',
-  path: '/x402',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WalletRoute = WalletRouteImport.update({
-  id: '/wallet',
-  path: '/wallet',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TreasuryRoute = TreasuryRouteImport.update({
-  id: '/treasury',
-  path: '/treasury',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TopologyRoute = TopologyRouteImport.update({
-  id: '/topology',
-  path: '/topology',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SubscriptionRoute = SubscriptionRouteImport.update({
-  id: '/subscription',
-  path: '/subscription',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettlementRoute = SettlementRouteImport.update({
-  id: '/settlement',
-  path: '/settlement',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const P2pRoute = P2pRouteImport.update({
-  id: '/p2p',
-  path: '/p2p',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OracleRoute = OracleRouteImport.update({
-  id: '/oracle',
-  path: '/oracle',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificationsRoute = NotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LandingRoute = LandingRouteImport.update({
-  id: '/landing',
-  path: '/landing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GridRoute = GridRouteImport.update({
-  id: '/grid',
-  path: '/grid',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClearingRoute = ClearingRouteImport.update({
-  id: '/clearing',
-  path: '/clearing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuditRoute = AuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -131,44 +51,89 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContractsIndexRoute = ContractsIndexRouteImport.update({
-  id: '/contracts/',
-  path: '/contracts/',
+const ClearingRoute = ClearingRouteImport.update({
+  id: '/clearing',
+  path: '/clearing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UtilityUcRoute = UtilityUcRouteImport.update({
-  id: '/utility/uc',
-  path: '/utility/uc',
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UtilityTusdRoute = UtilityTusdRouteImport.update({
-  id: '/utility/tusd',
-  path: '/utility/tusd',
+const GridRoute = GridRouteImport.update({
+  id: '/grid',
+  path: '/grid',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UtilityConnectionsRoute = UtilityConnectionsRouteImport.update({
-  id: '/utility/connections',
-  path: '/utility/connections',
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UtilityCertificatesRoute = UtilityCertificatesRouteImport.update({
-  id: '/utility/certificates',
-  path: '/utility/certificates',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UtilityAreaRoute = UtilityAreaRouteImport.update({
-  id: '/utility/area',
-  path: '/utility/area',
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContractsNewRoute = ContractsNewRouteImport.update({
-  id: '/contracts/new',
-  path: '/contracts/new',
+const OracleRoute = OracleRouteImport.update({
+  id: '/oracle',
+  path: '/oracle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const P2pRoute = P2pRouteImport.update({
+  id: '/p2p',
+  path: '/p2p',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettlementRoute = SettlementRouteImport.update({
+  id: '/settlement',
+  path: '/settlement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscriptionRoute = SubscriptionRouteImport.update({
+  id: '/subscription',
+  path: '/subscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TopologyRoute = TopologyRouteImport.update({
+  id: '/topology',
+  path: '/topology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreasuryRoute = TreasuryRouteImport.update({
+  id: '/treasury',
+  path: '/treasury',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const X402Route = X402RouteImport.update({
+  id: '/x402',
+  path: '/x402',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -176,9 +141,39 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSettlementsTelemetryRoute = ApiSettlementsTelemetryRouteImport.update({
-  id: '/api/settlements/telemetry',
-  path: '/api/settlements/telemetry',
+const ContractsIndexRoute = ContractsIndexRouteImport.update({
+  id: '/contracts/',
+  path: '/contracts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContractsNewRoute = ContractsNewRouteImport.update({
+  id: '/contracts/new',
+  path: '/contracts/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilityAreaRoute = UtilityAreaRouteImport.update({
+  id: '/utility/area',
+  path: '/utility/area',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilityCertificatesRoute = UtilityCertificatesRouteImport.update({
+  id: '/utility/certificates',
+  path: '/utility/certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilityConnectionsRoute = UtilityConnectionsRouteImport.update({
+  id: '/utility/connections',
+  path: '/utility/connections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilityTusdRoute = UtilityTusdRouteImport.update({
+  id: '/utility/tusd',
+  path: '/utility/tusd',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilityUcRoute = UtilityUcRouteImport.update({
+  id: '/utility/uc',
+  path: '/utility/uc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiP2pValidateRoute = ApiP2pValidateRouteImport.update({
@@ -186,16 +181,21 @@ const ApiP2pValidateRoute = ApiP2pValidateRouteImport.update({
   path: '/api/p2p/validate',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiWalletPublicKeyBalancesRoute =
-  ApiWalletPublicKeyBalancesRouteImport.update({
-    id: '/api/wallet/$publicKey/balances',
-    path: '/api/wallet/$publicKey/balances',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const ApiSettlementsTelemetryRoute = ApiSettlementsTelemetryRouteImport.update({
+  id: '/api/settlements/telemetry',
+  path: '/api/settlements/telemetry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWalletPublicKeyActivityRoute =
   ApiWalletPublicKeyActivityRouteImport.update({
     id: '/api/wallet/$publicKey/activity',
     path: '/api/wallet/$publicKey/activity',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiWalletPublicKeyBalancesRoute =
+  ApiWalletPublicKeyBalancesRouteImport.update({
+    id: '/api/wallet/$publicKey/balances',
+    path: '/api/wallet/$publicKey/balances',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -437,123 +437,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/x402': {
-      id: '/x402'
-      path: '/x402'
-      fullPath: '/x402'
-      preLoaderRoute: typeof X402RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/wallet': {
-      id: '/wallet'
-      path: '/wallet'
-      fullPath: '/wallet'
-      preLoaderRoute: typeof WalletRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/treasury': {
-      id: '/treasury'
-      path: '/treasury'
-      fullPath: '/treasury'
-      preLoaderRoute: typeof TreasuryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/topology': {
-      id: '/topology'
-      path: '/topology'
-      fullPath: '/topology'
-      preLoaderRoute: typeof TopologyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/subscription': {
-      id: '/subscription'
-      path: '/subscription'
-      fullPath: '/subscription'
-      preLoaderRoute: typeof SubscriptionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settlement': {
-      id: '/settlement'
-      path: '/settlement'
-      fullPath: '/settlement'
-      preLoaderRoute: typeof SettlementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/p2p': {
-      id: '/p2p'
-      path: '/p2p'
-      fullPath: '/p2p'
-      preLoaderRoute: typeof P2pRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oracle': {
-      id: '/oracle'
-      path: '/oracle'
-      fullPath: '/oracle'
-      preLoaderRoute: typeof OracleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notifications': {
-      id: '/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/landing': {
-      id: '/landing'
-      path: '/landing'
-      fullPath: '/landing'
-      preLoaderRoute: typeof LandingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/grid': {
-      id: '/grid'
-      path: '/grid'
-      fullPath: '/grid'
-      preLoaderRoute: typeof GridRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clearing': {
-      id: '/clearing'
-      path: '/clearing'
-      fullPath: '/clearing'
-      preLoaderRoute: typeof ClearingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/audit': {
-      id: '/audit'
-      path: '/audit'
-      fullPath: '/audit'
-      preLoaderRoute: typeof AuditRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -563,60 +451,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contracts/': {
-      id: '/contracts/'
-      path: '/contracts'
-      fullPath: '/contracts/'
-      preLoaderRoute: typeof ContractsIndexRouteImport
+    '/clearing': {
+      id: '/clearing'
+      path: '/clearing'
+      fullPath: '/clearing'
+      preLoaderRoute: typeof ClearingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/utility/uc': {
-      id: '/utility/uc'
-      path: '/utility/uc'
-      fullPath: '/utility/uc'
-      preLoaderRoute: typeof UtilityUcRouteImport
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/utility/tusd': {
-      id: '/utility/tusd'
-      path: '/utility/tusd'
-      fullPath: '/utility/tusd'
-      preLoaderRoute: typeof UtilityTusdRouteImport
+    '/grid': {
+      id: '/grid'
+      path: '/grid'
+      fullPath: '/grid'
+      preLoaderRoute: typeof GridRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/utility/connections': {
-      id: '/utility/connections'
-      path: '/utility/connections'
-      fullPath: '/utility/connections'
-      preLoaderRoute: typeof UtilityConnectionsRouteImport
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/utility/certificates': {
-      id: '/utility/certificates'
-      path: '/utility/certificates'
-      fullPath: '/utility/certificates'
-      preLoaderRoute: typeof UtilityCertificatesRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/utility/area': {
-      id: '/utility/area'
-      path: '/utility/area'
-      fullPath: '/utility/area'
-      preLoaderRoute: typeof UtilityAreaRouteImport
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contracts/new': {
-      id: '/contracts/new'
-      path: '/contracts/new'
-      fullPath: '/contracts/new'
-      preLoaderRoute: typeof ContractsNewRouteImport
+    '/oracle': {
+      id: '/oracle'
+      path: '/oracle'
+      fullPath: '/oracle'
+      preLoaderRoute: typeof OracleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/p2p': {
+      id: '/p2p'
+      path: '/p2p'
+      fullPath: '/p2p'
+      preLoaderRoute: typeof P2pRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settlement': {
+      id: '/settlement'
+      path: '/settlement'
+      fullPath: '/settlement'
+      preLoaderRoute: typeof SettlementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscription': {
+      id: '/subscription'
+      path: '/subscription'
+      fullPath: '/subscription'
+      preLoaderRoute: typeof SubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topology': {
+      id: '/topology'
+      path: '/topology'
+      fullPath: '/topology'
+      preLoaderRoute: typeof TopologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treasury': {
+      id: '/treasury'
+      path: '/treasury'
+      fullPath: '/treasury'
+      preLoaderRoute: typeof TreasuryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/x402': {
+      id: '/x402'
+      path: '/x402'
+      fullPath: '/x402'
+      preLoaderRoute: typeof X402RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -626,11 +577,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/settlements/telemetry': {
-      id: '/api/settlements/telemetry'
-      path: '/api/settlements/telemetry'
-      fullPath: '/api/settlements/telemetry'
-      preLoaderRoute: typeof ApiSettlementsTelemetryRouteImport
+    '/contracts/': {
+      id: '/contracts/'
+      path: '/contracts'
+      fullPath: '/contracts/'
+      preLoaderRoute: typeof ContractsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contracts/new': {
+      id: '/contracts/new'
+      path: '/contracts/new'
+      fullPath: '/contracts/new'
+      preLoaderRoute: typeof ContractsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utility/area': {
+      id: '/utility/area'
+      path: '/utility/area'
+      fullPath: '/utility/area'
+      preLoaderRoute: typeof UtilityAreaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utility/certificates': {
+      id: '/utility/certificates'
+      path: '/utility/certificates'
+      fullPath: '/utility/certificates'
+      preLoaderRoute: typeof UtilityCertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utility/connections': {
+      id: '/utility/connections'
+      path: '/utility/connections'
+      fullPath: '/utility/connections'
+      preLoaderRoute: typeof UtilityConnectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utility/tusd': {
+      id: '/utility/tusd'
+      path: '/utility/tusd'
+      fullPath: '/utility/tusd'
+      preLoaderRoute: typeof UtilityTusdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utility/uc': {
+      id: '/utility/uc'
+      path: '/utility/uc'
+      fullPath: '/utility/uc'
+      preLoaderRoute: typeof UtilityUcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/p2p/validate': {
@@ -640,11 +633,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiP2pValidateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/wallet/$publicKey/balances': {
-      id: '/api/wallet/$publicKey/balances'
-      path: '/api/wallet/$publicKey/balances'
-      fullPath: '/api/wallet/$publicKey/balances'
-      preLoaderRoute: typeof ApiWalletPublicKeyBalancesRouteImport
+    '/api/settlements/telemetry': {
+      id: '/api/settlements/telemetry'
+      path: '/api/settlements/telemetry'
+      fullPath: '/api/settlements/telemetry'
+      preLoaderRoute: typeof ApiSettlementsTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/wallet/$publicKey/activity': {
@@ -652,6 +645,13 @@ declare module '@tanstack/react-router' {
       path: '/api/wallet/$publicKey/activity'
       fullPath: '/api/wallet/$publicKey/activity'
       preLoaderRoute: typeof ApiWalletPublicKeyActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/wallet/$publicKey/balances': {
+      id: '/api/wallet/$publicKey/balances'
+      path: '/api/wallet/$publicKey/balances'
+      fullPath: '/api/wallet/$publicKey/balances'
+      preLoaderRoute: typeof ApiWalletPublicKeyBalancesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
