@@ -186,7 +186,7 @@ export function BrandWordmark({
             lineHeight: 1,
           }}
         >
-          Programmable Pre-Clearing &amp; Settlement Infrastructure
+          Record, Audit &amp; Risk Management
         </span>
       </div>
     </div>

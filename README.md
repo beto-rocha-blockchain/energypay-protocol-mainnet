@@ -1,73 +1,57 @@
 # EnergyPay ⚡
 
-> **Live on Stellar Mainnet** · programmable settlement & reconciliation for energy markets · [live demo](https://energypay-protocol-mainnet.vercel.app) · on-chain settlement evidence in [`docs/EVIDENCE.md`](./docs/EVIDENCE.md)
+> **Record, audit and risk management for energy contracts** · award-winning hackathon prototype on Stellar Mainnet · [live demo](https://energypay-protocol-mainnet.vercel.app) · anchored evidence in [`docs/EVIDENCE.md`](./docs/EVIDENCE.md)
 
-## Programmable Settlement Infrastructure for Energy Markets
+## Positioning and stage
 
-EnergyPay is a programmable settlement and reconciliation infrastructure for energy contracts, using Stellar Mainnet as a verifiable financial rail for contract execution, audit evidence, and energy API monetization.
+EnergyPay is an **information layer** for bilateral energy contracts. It registers
+obligations, tracks approvals and state changes, reconciles records and produces
+verifiable audit evidence. **Financial settlement stays with the participants**,
+through their own banks and channels: the platform does not custody or move client
+funds, does not guarantee payment and does not issue audit opinions. It complements
+the CCEE and financial settlement infrastructures instead of competing with them.
 
-The project demonstrates how bilateral energy settlement obligations can move from fragmented manual workflows into a digital, auditable and programmable settlement process — operating on real Stellar Mainnet transactions.
+**Stage, honestly:** this repository is the hackathon prototype that won a Stellar
+SCF Instaward (US$ 15,000) and operates on Stellar Mainnet as proof of the thesis.
+It is **not** a production product serving clients. What exists today: bilateral
+contract registration, contract document storage, approval/state trail and
+reconciliation of the internal record against the anchored Stellar transaction.
+What enters in the pilot, and is not ready yet: ingestion of metering, invoice and
+payment documents linked to each obligation, an exception queue with owner and
+justification, a privacy seal (commitment + daily aggregate anchored on Stellar,
+selective proof for auditors), prudential-readiness dossier for ANEEL Resolution
+1.187/2026, exposure/limits/alerts and a scoped auditor room.
 
----
+Prototype modules built during the hackathon (EPWR unit, operator wallets, x402
+API access) remain in the codebase as proof and learning; they are not the product
+positioning. Programmable settlement and machine-to-machine payments are an
+evolution path, not the current offer.
 
-## The Problem
+## The problem
 
-Energy markets are becoming more decentralized, competitive and data-driven, but many settlement workflows still rely on fragmented operational processes.
+Each party to a bilateral energy contract keeps its own version of the obligation.
+Documents are scattered across spreadsheets, ERPs and e-mail; exposure is discovered
+late; prudential declarations lack a traceable source; and proving a record usually
+means exposing price, volume and counterparty. As the free energy market expands in
+Brazil and prudential monitoring tightens, participants need a single, auditable
+record of what was agreed, approved and reconciled.
 
-Bilateral energy contracts often involve:
+## The proposal
 
-- manual reconciliation;
-- delayed payment confirmation;
-- disconnected financial workflows;
-- spreadsheet-based operational controls;
-- limited settlement visibility;
-- counterparty risk;
-- lack of real-time audit evidence;
-- difficulty connecting contract obligations to financial execution.
+- One structured record per bilateral contract, approved by both parties.
+- Approval and state trail that cannot be quietly rewritten.
+- Reconciliation between the internal record and anchored evidence, with
+  divergences surfaced instead of discovered at payment time.
+- Evidence anchored on Stellar Mainnet, verifiable without trusting our books.
+- Pilot path: document ingestion, exception queue, privacy seal and
+  prudential-readiness dossier.
 
-As the free energy market expands, especially in markets such as Brazil, participants need more transparent and programmable infrastructure to register, execute and verify settlement events.
+## Live demo
 
----
-
-## The Solution
-
-EnergyPay introduces a programmable settlement layer for energy contracts.
-
-The platform allows energy market participants to register digital settlement obligations, execute settlements on Stellar Mainnet, and verify the full transaction lifecycle through audit dashboards, transaction hashes, ledger numbers, memos and Stellar Expert links.
-
-EnergyPay is not just a tokenization prototype.
-
-It is designed as an operational and financial infrastructure layer for:
-
-- bilateral energy contract settlement;
-- programmable payment execution;
-- reconciliation automation;
-- audit evidence generation;
-- settlement lifecycle monitoring;
-- machine-to-machine energy payments;
-- premium energy market API monetization.
-
----
-
-## Settlement Flow
-
-The platform executes a complete mainnet workflow:
-
-1. A bilateral energy settlement obligation is represented inside the platform.
-2. The user executes a programmable settlement flow.
-3. The backend submits a real transaction to Stellar Mainnet.
-4. The system returns verifiable transaction evidence.
-5. The settlement event is displayed with txHash, ledger, memo, status and Stellar Expert link.
-6. The audit trail can be used to support reconciliation and operational verification.
-
----
-
-## Live Demo
-
-**Application:**  
+**Application:**
 [EnergyPay — energypay-protocol-mainnet.vercel.app](https://energypay-protocol-mainnet.vercel.app/)
 
-**GitHub Repository:**  
+**GitHub Repository:**
 [energypay-protocol-mainnet](https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet)
 
 ---

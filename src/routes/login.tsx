@@ -121,7 +121,7 @@ function LoginPage() {
               <div className="leading-tight" style={{ gap: 3, display: "flex", flexDirection: "column" }}>
                 <BrandName size="md" />
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {t("Clearing & Settlement Infrastructure")}
+                  {t("Record, audit and risk management")}
                 </div>
               </div>
             </div>
@@ -131,12 +131,12 @@ function LoginPage() {
                 {t("Operator Access · Pilot Environment")}
               </div>
               <h1 className="font-display text-2xl font-semibold leading-tight">
-                {t("Programmable settlement")}
+                {t("Record, audit and")}
                 <br />
-                {t("for energy markets.")}
+                {t("risk for energy contracts.")}
               </h1>
               <p className="mt-2 max-w-sm text-xs text-muted-foreground">
-                {t("Operator access connects an existing settlement identity to the EnergyPay clearing network, anchored to")}{" "}
+                {t("Operator access connects to the EnergyPay contract record and audit environment, anchored to")}{" "}
                 {STELLAR_NETWORK_LABEL} {t("for institutional reconciliation.")}
               </p>
             </div>
@@ -148,13 +148,13 @@ function LoginPage() {
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 text-success" />
                 <span>
                   <span className="font-mono text-foreground">{t("Operational credentials")}</span>{" "}
-                  {t("· scoped to clearing desk & reconciliation")}
+                  {t("· scoped to contract records & reconciliation")}
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <Terminal className="mt-0.5 h-3.5 w-3.5 text-accent" />
                 <span>
-                  <span className="font-mono text-foreground">{t("Settlement identity")}</span>{" "}
+                  <span className="font-mono text-foreground">{t("Operator identity")}</span>{" "}
                   {t("· ed25519 keypair bound to operator")}
                 </span>
               </li>
@@ -165,7 +165,7 @@ function LoginPage() {
         <Card className="overflow-hidden border-border bg-card/70">
           <div className="flex items-center justify-between border-b border-border bg-background/40 px-4 py-2.5">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" /> {t("Settlement Network · Access Terminal")}
+              <span className="h-1.5 w-1.5 rounded-full bg-success" /> {t("Contract Records · Access Terminal")}
             </div>
             <div className="font-mono text-[10px] text-muted-foreground">SECURE · TLS</div>
           </div>
@@ -220,7 +220,7 @@ function LoginPage() {
                 />
               </div>
               <p className="text-[10px] font-mono text-muted-foreground">
-                {t("Authenticated against the EnergyPay clearing backend. Sessions are scoped to this browser tab.")}
+                {t("Authenticated against the EnergyPay backend. Sessions are scoped to this browser tab.")}
               </p>
             </div>
 
@@ -231,7 +231,7 @@ function LoginPage() {
               className="h-9 w-full font-mono text-xs uppercase tracking-widest"
             >
               {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              {busy ? t("Authenticating…") : t("Access Clearing Environment")}
+              {busy ? t("Authenticating…") : t("Access Record Environment")}
             </Button>
 
             <Separator className="bg-border/60" />
@@ -247,7 +247,7 @@ function LoginPage() {
               >
                 <span>
                   <span className="block font-mono font-semibold uppercase tracking-widest text-primary">
-                    {t("Provision new settlement identity")}
+                    {t("Provision new operator identity")}
                   </span>
                   <span className="block text-[11px] text-muted-foreground">
                     {t("Create your operator account · ed25519 keypair · market roles")}

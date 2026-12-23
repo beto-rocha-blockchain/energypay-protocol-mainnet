@@ -231,7 +231,7 @@ function SplashLogoContent({ showWords }: { showWords: boolean }) {
               textAlign: "center",
             }}
           >
-            Programmable Pre-Clearing &amp; Settlement Infrastructure
+            Record, Audit &amp; Risk Management
           </span>
 
           <span
@@ -246,7 +246,7 @@ function SplashLogoContent({ showWords }: { showWords: boolean }) {
               textAlign: "center",
             }}
           >
-            Programmable Settlement for Energy Markets
+            Record, Audit and Risk Management for Energy Contracts
           </span>
         </div>
       )}

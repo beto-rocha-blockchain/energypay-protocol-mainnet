@@ -67,17 +67,17 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/landing")({
   head: () => ({
     meta: [
-      { title: "EnergyPay — On-chain settlement for energy markets" },
+      { title: "EnergyPay — Record, audit and risk management for energy contracts" },
       {
         name: "description",
         content:
-          "EnergyPay is a programmable settlement and reconciliation infrastructure for energy markets, executing auditable settlements on Stellar Mainnet.",
+          "Record, audit and risk management for energy contracts. EnergyPay is an information layer that registers, reconciles and evidences bilateral contract obligations; financial settlement stays with the participants and their banks. Award-winning hackathon prototype on Stellar Mainnet.",
       },
-      { property: "og:title", content: "EnergyPay — On-chain settlement for energy markets" },
+      { property: "og:title", content: "EnergyPay — Record, audit and risk management for energy contracts" },
       {
         property: "og:description",
         content:
-          "Programmable settlement and reconciliation infrastructure for energy markets on Stellar Mainnet.",
+          "Record, audit and risk management for energy contracts. EnergyPay is an information layer that registers, reconciles and evidences bilateral contract obligations; financial settlement stays with the participants and their banks. Award-winning hackathon prototype on Stellar Mainnet.",
       },
     ],
   }),
@@ -221,7 +221,7 @@ function LandingPage() {
             <div className="leading-tight">
               <BrandName size="md" />
               <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
-                {t("Programmable Pre-Clearing & Settlement Infrastructure")}
+                {t("Record, audit and risk management")}
               </div>
             </div>
           </div>
@@ -267,20 +267,20 @@ function LandingPage() {
                   </Badge>
 
                   <h1 className="mx-auto max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-                    {t("Settle energy contracts")}
+                    {t("Energy contracts,")}
                     <br />
-                    <span className="text-primary">{t("on-chain, in seconds")}</span>
+                    <span className="text-primary">{t("recorded and auditable")}</span>
                   </h1>
 
                   <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-                    {t("EnergyPay is a programmable settlement and reconciliation infrastructure for electricity markets. It helps generators, sellers, utilities, investors and consumers register bilateral energy obligations, manage counterparty risk, and execute auditable settlements on")}{" "}
+                    {t("EnergyPay is an information layer for bilateral energy contracts: it registers obligations, reconciles records and produces verifiable audit evidence, while financial settlement stays with the participants and their banks. Prototype evidence is anchored on")}{" "}
                     {STELLAR_NETWORK_LABEL}.
                   </p>
 
                   <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
                     {[
-                      { k: t("Settlement"), v: t("On-chain"), s: t("Deterministic finality") },
-                      { k: t("Reconciliation"), v: t("Automatic"), s: t("Matched to receipts") },
+                      { k: t("Record"), v: t("Single source"), s: t("Bilateral obligations") },
+                      { k: t("Reconciliation"), v: t("Traceable"), s: t("Matched to source records") },
                       { k: t("Audit"), v: "txHash", s: t("Publicly verifiable") },
                     ].map((m) => (
                       <div key={m.k} className="bg-card px-4 py-5">
@@ -308,7 +308,7 @@ function LandingPage() {
                       {t("See EnergyPay in action")}
                     </h2>
                     <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                      {t("A walkthrough of programmable pre-clearing and settlement of bilateral energy contracts on")}{" "}
+                      {t("A walkthrough of the hackathon prototype: contract registration, approvals and audit evidence on")}{" "}
                       {STELLAR_NETWORK_LABEL}.
                     </p>
                   </div>
@@ -339,7 +339,7 @@ function LandingPage() {
                   <div className="max-w-2xl">
                     <SectionLabel>{t("The Problem")}</SectionLabel>
                     <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">
-                      {t("Energy settlement is fragmented, manual and hard to audit.")}
+                      {t("Energy contract records are fragmented, manual and hard to audit.")}
                     </h2>
                     <p className="mt-3 text-sm text-muted-foreground">
                       {t("Bilateral power contracts are reconciled across disconnected systems, with no shared, verifiable source of truth between counterparties and regulators.")}
@@ -353,11 +353,11 @@ function LandingPage() {
                     <FeatureCard icon={ShieldOff} title={t("Counterparty risk")}>
                       {t("Bilateral exposure and default risk with no common ledger between parties.")}
                     </FeatureCard>
-                    <FeatureCard icon={Clock} title={t("Slow, manual settlement")}>
-                      {t("Clearing cycles take days, with manual transfers and opaque status.")}
+                    <FeatureCard icon={Clock} title={t("Divergence found late")}>
+                      {t("Each party keeps its own version, and differences surface only near payment.")}
                     </FeatureCard>
                     <FeatureCard icon={AlertTriangle} title={t("No verifiable audit trail")}>
-                      {t("Auditors and regulators cannot independently confirm who settled what, and when.")}
+                      {t("Auditors cannot independently confirm which version of an obligation was agreed, and when.")}
                     </FeatureCard>
                   </div>
                 </div>
@@ -373,21 +373,21 @@ function LandingPage() {
                   <div>
                     <SectionLabel>{t("The Solution")}</SectionLabel>
                     <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">
-                      {t("One programmable rail from obligation to on-chain finality.")}
+                      {t("One record from obligation to audit evidence.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      EnergyPay turns bilateral energy obligations into programmable settlement instructions,
-                      executes them on {STELLAR_NETWORK_LABEL}, and reconciles automatically against the
-                      resulting on-chain receipts — giving every counterparty the same verifiable truth.
+                      EnergyPay registers bilateral energy obligations, tracks approvals and state changes, and
+                      anchors evidence on {STELLAR_NETWORK_LABEL} — giving every counterparty the same verifiable
+                      record. Money never moves through the platform: participants settle through their own banks.
                     </p>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[
-                      { icon: Layers, t: t("Register obligations"), d: t("Capture bilateral energy contracts as structured, programmable settlement terms.") },
+                      { icon: Layers, t: t("Register obligations"), d: t("Capture bilateral energy contracts as a single structured record both parties approve.") },
                       { icon: Scale, t: t("Manage counterparty risk"), d: t("Counterparty exposure and risk visibility across market roles.") },
-                      { icon: Send, t: t("Execute on Stellar"), d: t("Deterministic settlement with ~5s finality on the public network.") },
-                      { icon: ShieldCheck, t: t("Reconcile & audit"), d: t("Auto-match settlements to on-chain receipts with an immutable trail.") },
+                      { icon: Send, t: t("Anchor evidence"), d: t("Prototype records are anchored on Stellar Mainnet with a public, verifiable receipt.") },
+                      { icon: ShieldCheck, t: t("Reconcile & audit"), d: t("Reconcile the internal record against the anchored evidence with an immutable trail.") },
                     ].map((x) => (
                       <Card key={x.t} className="border-border bg-card/60 p-4">
                         <x.icon className="h-4 w-4 text-primary" />
@@ -409,37 +409,37 @@ function LandingPage() {
                   <div className="max-w-2xl">
                     <SectionLabel>{t("Product Modules")}</SectionLabel>
                     <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">
-                      {t("A full clearing & settlement operating system.")}
+                      {t("Built modules, honestly labelled.")}
                     </h2>
                     <p className="mt-3 text-sm text-muted-foreground">
-                      {t("Composable modules covering treasury, settlement execution, custody, clearing, market data and audit.")}
+                      {t("What the hackathon prototype already does, and what enters in the pilot: ingestion, exception queues and a privacy seal.")}
                     </p>
                   </div>
 
                   <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <FeatureCard icon={Landmark} title={t("Treasury & Rails")} tag="STL-01">
-                      {t("Treasury balances, settlement rails and liquidity routing.")}
+                    <FeatureCard icon={Landmark} title={t("Records & Evidence")} tag="STL-01">
+                      {t("Contract registry, approval trail and evidence anchored on Stellar Mainnet.")}
                     </FeatureCard>
-                    <FeatureCard icon={Send} title={t("Direct Settlement")} tag="STL-03">
-                      {t("Peer-to-peer XLM transfers with ~5s Stellar finality.")}
+                    <FeatureCard icon={Send} title={t("Obligation Records")} tag="STL-03">
+                      {t("Bilateral obligation records with approvals and state history.")}
                     </FeatureCard>
                     <FeatureCard icon={Code2} title={t("x402 API Access")} roadmap>
                       {t("Machine-to-machine payments (x402) for metered, pay-per-call access to market-data and oracle APIs.")}
                     </FeatureCard>
-                    <FeatureCard icon={Wallet} title={t("Custody Wallet")} tag="STL-05">
-                      {t("Platform-managed or user-controlled Stellar settlement accounts.")}
+                    <FeatureCard icon={Wallet} title={t("Operator Wallet (prototype)")} tag="STL-05">
+                      {t("Prototype Stellar accounts used to anchor evidence; the product does not custody client funds.")}
                     </FeatureCard>
-                    <FeatureCard icon={Scale} title={t("Clearing & Risk")} roadmap>
-                      {t("Counterparty netting, exposure limits and clearing supervision.")}
+                    <FeatureCard icon={Scale} title={t("Risk & Prudential Readiness")} roadmap>
+                      {t("Pilot: exposure by counterparty, limits, alerts and prudential reporting dossier.")}
                     </FeatureCard>
                     <FeatureCard icon={Radio} title={t("Oracle & Market Data")} tag="RSK-02">
-                      {t("Reference price feeds (PLD / market rates) for settlement.")}
+                      {t("Reference price feeds (PLD / market rates) for reconciliation.")}
                     </FeatureCard>
                     <FeatureCard icon={FileSearch} title={t("Audit & Compliance")} tag="EXE-02">
                       {t("Immutable audit trail and regulatory reporting readiness.")}
                     </FeatureCard>
                     <FeatureCard icon={Coins} title={t("Billing & Subscriptions")}>
-                      {t("Plan billing via PIX, card and crypto (XLM / USDC), isolated from settlement.")}
+                      {t("Service billing via PIX, card and crypto (XLM / USDC), separate from client contracts.")}
                     </FeatureCard>
                   </div>
                 </div>
@@ -458,11 +458,12 @@ function LandingPage() {
                       {t("Anchored to the public Stellar network.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      Settlement is executed on {STELLAR_NETWORK_LABEL} (PUBLIC) through Horizon. Energy
-                      obligations settle in <span className="font-mono text-foreground">EPWR</span>, a tokenized
-                      settlement asset secured by trustlines, while{" "}
+                      Evidence from the prototype is anchored on {STELLAR_NETWORK_LABEL} (PUBLIC) through Horizon. The
+                      hackathon build represents recorded volume in <span className="font-mono text-foreground">EPWR</span>,
+                      a prototype unit secured by trustlines, while{" "}
                       <span className="font-mono text-foreground">XLM</span> covers network reserve and
-                      operational gas. Each settlement closes with deterministic finality and a public receipt.
+                      operational gas. Each anchored record closes with a public receipt. Financial settlement itself
+                      happens through the participants' own banks.
                     </p>
 
                     <div className="mt-6 grid grid-cols-2 gap-3">
@@ -510,7 +511,7 @@ function LandingPage() {
                       {t("Reconcile distribution obligations, connections and consumption units.")}
                     </FeatureCard>
                     <FeatureCard icon={LineChart} title={t("Investors")}>
-                      {t("Track tokenized energy receivables and settlement-backed positions.")}
+                      {t("Track registered obligations and counterparty exposure.")}
                     </FeatureCard>
                     <FeatureCard icon={Plug} title={t("Consumers")}>
                       {t("Settle consumption obligations against transparent on-chain receipts.")}
@@ -529,10 +530,10 @@ function LandingPage() {
                   <div>
                     <SectionLabel>{t("Auditability")}</SectionLabel>
                     <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">
-                      {t("Every settlement is independently verifiable.")}
+                      {t("Every anchored record is independently verifiable.")}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      EnergyPay does not ask anyone to trust its books. Each settlement produces a Stellar{" "}
+                      EnergyPay does not ask anyone to trust its books. Each anchored record produces a Stellar{" "}
                       <span className="font-mono text-foreground">transaction hash</span> and{" "}
                       <span className="font-mono text-foreground">ledger</span> number that any counterparty,
                       auditor or regulator can verify on the public explorer — no EnergyPay account required.
@@ -540,7 +541,7 @@ function LandingPage() {
 
                     <ul className="mt-6 space-y-2.5">
                       {[
-                        t("Deterministic txHash for each executed settlement"),
+                        t("Deterministic txHash for each anchored record"),
                         t("Confirmed ledger sequence on the public network"),
                         t("Source / destination accounts and asset amounts"),
                         t("One-click verification on Stellar Expert (public / mainnet)"),
@@ -557,7 +558,7 @@ function LandingPage() {
                   <Card className="overflow-hidden border-border bg-card/70">
                     <div className="flex items-center justify-between border-b border-border bg-background/40 px-4 py-2.5">
                       <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        {t("Settlement Receipt · Mainnet")}
+                        {t("Evidence Receipt · Mainnet")}
                       </span>
                       <Badge
                         variant="outline"
@@ -614,14 +615,14 @@ function LandingPage() {
                   </h2>
                   <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
                     {t("Launch the live EnergyPay platform running on")} {STELLAR_NETWORK_LABEL}{" "}
-                    {t("and execute your first auditable settlement.")}
+                    {t("and register your first auditable contract record.")}
                   </p>
                   <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <Link to={PLATFORM_URL} className={PRIMARY_CTA}>
                       {t("Launch Mainnet Platform")} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link to="/register" className={OUTLINE_CTA}>
-                      {t("Provision settlement identity")}
+                      {t("Provision operator identity")}
                     </Link>
                   </div>
                 </div>
@@ -668,7 +669,7 @@ function LandingPage() {
             <div className="leading-tight">
               <BrandName size="sm" />
               <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-muted-foreground">
-                {t("Clearing & settlement for energy markets")}
+                {t("Record, audit and risk management for energy contracts")}
               </p>
             </div>
           </div>
