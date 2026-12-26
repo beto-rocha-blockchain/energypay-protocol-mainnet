@@ -388,11 +388,17 @@ export function AppSidebar() {
   const platformRole = operator?.platformRole ?? "USER";
   const isAdmin = platformRole !== "USER";
 
-  const marketOps = filterItemsByRole(MARKET_OPS, roles);
-  const riskData = filterItemsByRole(RISK_DATA, roles);
-  const settlement = filterItemsByRole(SETTLEMENT, roles);
-  const terminals = filterItemsByRole(TERMINALS, roles);
-  const utilityOps = filterItemsByRole(UTILITY_OPS, roles);
+  // Gustavo simplification (feat/gustavo-simplificacao): the visible nav is
+  // only the core record / evidence / risk / audit flow. Prototype modules
+  // (oracle, p2p, x402, wallet, grid, utility ops) stay routable by direct
+  // URL and their backend is untouched — they are hidden, not deleted, so
+  // this is fully reversible by restoring the grouped nav below.
+  const CORE_URLS = ["/", "/contracts", "/treasury", "/clearing", "/audit"];
+  const allItems = [...MARKET_OPS, ...TERMINALS, ...SETTLEMENT, ...RISK_DATA, ...UTILITY_OPS];
+  const coreOps = CORE_URLS
+    .map((url) => allItems.find((item) => item.url === url))
+    .filter((item): item is Item => Boolean(item));
+  const coreNav = filterItemsByRole(coreOps, roles);
 
   // Accordion: only one nav section is expanded at a time. Opening one collapses
   // the others; the section of the current route stays open after navigation.
@@ -400,11 +406,7 @@ export function AppSidebar() {
   // the primary entry point for most real users (it's where they spend their
   // time). Executive Layer / Risk / Settlement / Utility follow.
   const navGroups = [
-    { label: "Market Infrastructure",     items: terminals },
-    { label: "Executive Layer",           items: marketOps },
-    { label: "Risk & Audit",           items: riskData },
-    { label: "Records & Evidence", items: settlement },
-    { label: "Utility Operations",        items: utilityOps },
+    { label: "Core Operations", items: coreNav },
   ];
   const groupForPath = (p: string) =>
     navGroups.find((g) =>

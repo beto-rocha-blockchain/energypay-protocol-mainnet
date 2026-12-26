@@ -1674,6 +1674,7 @@ export const PT: Record<string, string> = {
   "Provision operator identity": "Provisionar identidade de operador",
   "Risk & Evidence": "Risco & evidência",
   "Records & Evidence": "Registros & evidência",
+  "Core Operations": "Operação central",
   "Obligation Records": "Registros de obrigações",
   "Operator Wallet (prototype)": "Carteira do operador (protótipo)",
   "Risk & Audit": "Risco & auditoria",
